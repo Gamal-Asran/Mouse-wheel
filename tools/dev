@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$root"
+
+usage() {
+    printf '%s\n' 'Usage: tools/dev {setup|import|validate|run|smoke|test|screenshot}' \
+        'The run and screenshot commands also accept Godot options.'
+}
+
+action=${1:-help}
+case "$action" in
+    help|-h|--help) usage; exit 0 ;;
+    setup|import|validate|run|smoke|test|screenshot) shift ;;
+    *) usage >&2; exit 2 ;;
+esac
+if [[ $# -gt 0 && "$action" != run && "$action" != screenshot ]]; then
+    usage >&2
+    exit 2
+fi
+
+mkdir -p .local/logs
+log_dir=$(mktemp -d "$root/.local/logs/$action.XXXXXXXX")
+log="$log_dir/output.log"
+: > "$log"
+godot_bin=${GODOT_BIN:-godot}
+
+fail() {
+    local status=$1
+    shift
+    printf '%s: %s\nLog: %s\n' "$action" "$*" "$log" >&2
+    tail -n 12 "$log" >&2
+    exit "$status"
+}
+
+run_logged() {
+    local limit=$1
+    shift
+    printf '\n$' >> "$log"
+    printf ' %q' "$@" >> "$log"
+    printf '\n' >> "$log"
+    local status=0
+    timeout --kill-after=5s "$limit" "$@" >> "$log" 2>&1 || status=$?
+    case "$status" in
+        0) ;;
+        124|137) fail "$status" "Process stopped or exceeded $limit." ;;
+        *) fail "$status" "Process exited with status $status." ;;
+    esac
+}
+
+engine() {
+    local limit=$1
+    shift
+    local godot_state="$root/.local/godot"
+    run_logged "$limit" env XDG_CONFIG_HOME="$godot_state/config" \
+        XDG_DATA_HOME="$godot_state/data" XDG_CACHE_HOME="$godot_state/cache" \
+        "$godot_bin" --path "$root" --log-file "$log_dir/engine.log" "$@"
+    if grep -aEq '(^|[[:space:]])(SCRIPT ERROR:|ERROR:|Parse Error:)' "$log"; then
+        fail 1 'Godot reported an error.'
+    fi
+}
+
+case "$action" in
+    setup)
+        export UV_CACHE_DIR=${UV_CACHE_DIR:-"$root/.local/uv-cache"}
+        run_logged 60s uv venv --allow-existing --no-python-downloads \
+            --python "${PYTHON_BIN:-$(command -v python3)}" .venv
+        run_logged 120s uv pip sync --python .venv/bin/python --require-hashes \
+            --only-binary :all: tools/requirements.txt
+        ;;
+    import)
+        engine 120s --headless --import
+        ;;
+    validate)
+        [[ -x .venv/bin/gdlint && -x .venv/bin/gdformat ]] ||
+            fail 2 'Run tools/dev setup to install the Python tools.'
+        timeout 10s find . \( -path './.*' -o -path './addons' -o -path './build' \
+            -o -path './dist' -o -path './exports' -o -path './android' \) -prune \
+            -o -type f -name '*.gd' -print0 > "$log_dir/scripts" 2>> "$log" ||
+            fail 1 'Could not enumerate GDScript files.'
+        mapfile -d '' -t scripts < "$log_dir/scripts"
+        if [[ ${#scripts[@]} -gt 0 ]]; then
+            run_logged 30s .venv/bin/gdlint "${scripts[@]}"
+            run_logged 30s .venv/bin/gdformat --check "${scripts[@]}"
+            for script in "${scripts[@]}"; do
+                engine 30s --headless --check-only --script "res://${script#./}"
+            done
+        fi
+        ;;
+    run)
+        engine "${RUN_TIMEOUT:-30m}" "$@"
+        ;;
+    smoke)
+        engine 30s --headless --quit-after 10
+        ;;
+    test)
+        engine 150s --headless --script res://addons/gut/gut_cmdln.gd \
+            -gconfig= -gdir=res://tests -ginclude_subdirs -gexit \
+            "-gjunit_xml_file=$log_dir/junit.xml"
+        [[ -s "$log_dir/junit.xml" ]] || fail 1 'GUT did not write a test report.'
+        grep -Eq '<testsuites .* tests="[1-9][0-9]*"' "$log_dir/junit.xml" ||
+            fail 1 'GUT did not run any tests.'
+        printf 'Test report: %s\n' "$log_dir/junit.xml"
+        ;;
+    screenshot)
+        engine 60s "$@" --audio-driver Dummy --write-movie "$log_dir/frame.png" \
+            --fixed-fps 30 --quit-after 3
+        shopt -s nullglob
+        frames=("$log_dir"/frame*.png)
+        [[ ${#frames[@]} -gt 0 ]] || fail 1 'Godot did not write a rendered frame.'
+        cp -- "${frames[-1]}" "$log_dir/screenshot.png"
+        printf 'Screenshot: %s\n' "$log_dir/screenshot.png"
+        ;;
+esac
+
+printf '%s passed. Log: %s\n' "$action" "$log"

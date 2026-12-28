@@ -1,0 +1,337 @@
+[gd_scene format=3 uid="uid://ctuv4m7ibqj53"]
+
+[ext_resource type="Script" uid="uid://nsuhkmn0nu06" path="res://levels/ride_trial/ride_trial.gd" id="1_or1oj"]
+[ext_resource type="PackedScene" path="res://entities/rider/rider.tscn" id="1_rider"]
+[ext_resource type="Shader" uid="uid://cvd0x7lon1ur6" path="res://addons/sky_3d/shaders/SkyMaterial.gdshader" id="2_1lbh2"]
+[ext_resource type="PackedScene" path="res://levels/ride_trial/cloud_void.tscn" id="2_clouds"]
+[ext_resource type="Texture2D" uid="uid://cfqk60lpl5ljv" path="res://addons/sky_3d/assets/resources/SNoise.tres" id="3_ikic1"]
+[ext_resource type="Texture2D" uid="uid://cecwdqjol0ckd" path="res://addons/sky_3d/assets/textures/noiseClouds.png" id="4_axwj2"]
+[ext_resource type="Texture2D" uid="uid://2r8ylu6rg5dp" path="res://addons/sky_3d/assets/thirdparty/textures/moon/MoonMap.png" id="5_p0pgw"]
+[ext_resource type="Texture2D" uid="uid://djpfuyxkryegn" path="res://addons/sky_3d/assets/textures/noise.jpg" id="6_or1oj"]
+[ext_resource type="Texture2D" uid="uid://bm7dot7t7u1q4" path="res://addons/sky_3d/assets/thirdparty/textures/milkyway/StarField.jpg" id="7_lxegw"]
+[ext_resource type="Texture2D" uid="uid://c1vwcdcdvb74a" path="res://addons/sky_3d/assets/thirdparty/textures/milkyway/Milkyway.jpg" id="8_bmoar"]
+[ext_resource type="Script" uid="uid://deo0gxkmk2ahd" path="res://addons/sky_3d/src/Sky3D.gd" id="9_woc07"]
+[ext_resource type="Script" uid="uid://b4tkplvh7fq40" path="res://addons/sky_3d/src/SkyDome.gd" id="10_rqu73"]
+[ext_resource type="Script" uid="uid://cjmkcj8hwm7ts" path="res://addons/sky_3d/src/TimeOfDay.gd" id="11_rwxui"]
+[ext_resource type="Texture2D" uid="uid://3lttnn5dte7l" path="res://texture/platform/old_wooden_floor_02_albedo.jpg" id="12_wood"]
+[ext_resource type="Texture2D" uid="uid://dd5qyrrdmwdia" path="res://texture/platform/old_wooden_floor_02_normal.png" id="13_wood_normal"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wnjf3"]
+shader = ExtResource("2_1lbh2")
+shader_parameter/sky_visible = true
+shader_parameter/color_correction = Vector2(0, 1)
+shader_parameter/ground_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/horizon_offset = 0.0
+shader_parameter/atm_darkness = 0.5
+shader_parameter/atm_sun_intensity = 18.0
+shader_parameter/atm_day_tint = Color(0.807843, 0.909804, 1, 1)
+shader_parameter/atm_horizon_light_tint = Color(0.980392, 0.635294, 0.462745, 1)
+shader_parameter/atm_night_tint = Color(0, 0, 0, 0)
+shader_parameter/atm_level_params = Vector3(1, 0, 0)
+shader_parameter/atm_thickness = 0.7
+shader_parameter/atm_beta_ray = Vector3(5.804544e-06, 1.3562913e-05, 3.311258e-05)
+shader_parameter/atm_beta_mie = Vector3(3.038e-08, 3.038e-08, 3.038e-08)
+shader_parameter/sun_light_color = Color(1, 1, 1, 1)
+shader_parameter/sun_disk_color = Color(0.996094, 0.541334, 0.140076, 1)
+shader_parameter/sun_disk_intensity = 30.0
+shader_parameter/sun_disk_size = 0.02
+shader_parameter/atm_sun_mie_tint = Color(1, 1, 1, 1)
+shader_parameter/atm_sun_mie_intensity = 1.0
+shader_parameter/atm_sun_partial_mie_phase = Vector3(0.36, 1.64, 1.6)
+shader_parameter/moon_color = Color(0, 0, 0, 0)
+shader_parameter/moon_texture = ExtResource("5_p0pgw")
+shader_parameter/moon_texture_alignment = Vector3(7, 1.4, 4.8)
+shader_parameter/moon_texture_flip_u = false
+shader_parameter/moon_texture_flip_v = false
+shader_parameter/moon_size = 0.0
+shader_parameter/atm_moon_mie_tint = Color(0.137255, 0.184314, 0.292196, 1)
+shader_parameter/atm_moon_mie_intensity = 0.0
+shader_parameter/atm_moon_partial_mie_phase = Vector3(0.36, 1.64, 1.6)
+shader_parameter/starmap_color = Color(0, 0, 0, 1)
+shader_parameter/starmap_texture = ExtResource("8_bmoar")
+shader_parameter/starmap_flip_u = false
+shader_parameter/starmap_flip_v = false
+shader_parameter/starmap_alignment = Vector3(2.68288, -0.25891, 0.40101)
+shader_parameter/star_rotation_offset = 9.38899
+shader_parameter/star_rotation = -11.066596779284575
+shader_parameter/star_tilt = -1.291543646475804
+shader_parameter/star_field_color = Color(0, 0, 0, 1)
+shader_parameter/star_field_texture = ExtResource("7_lxegw")
+shader_parameter/star_scintillation = 0.75
+shader_parameter/star_scintillation_speed = 0.01
+shader_parameter/noise_tex = ExtResource("6_or1oj")
+shader_parameter/clouds_night_color = Color(0.090196, 0.094118, 0.129412, 1)
+shader_parameter/cirrus_visible = true
+shader_parameter/cirrus_intensity = 2.0
+shader_parameter/cirrus_coverage = 0.5
+shader_parameter/cirrus_thickness = 1.7
+shader_parameter/cirrus_absorption = 2.0
+shader_parameter/cirrus_sky_tint_fade = 0.5
+shader_parameter/cirrus_size = 1.0
+shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
+shader_parameter/cirrus_position1 = Vector2(0.30901703, 0.30901703)
+shader_parameter/cirrus_position2 = Vector2(0.30901703, 0.30901703)
+shader_parameter/cirrus_texture = ExtResource("3_ikic1")
+shader_parameter/cumulus_visible = true
+shader_parameter/cumulus_intensity = 0.6
+shader_parameter/cumulus_coverage = 0.55
+shader_parameter/cumulus_thickness = 0.0243
+shader_parameter/cumulus_absorption = 2.0
+shader_parameter/cumulus_noise_freq = 2.7
+shader_parameter/cumulus_sky_tint_fade = 0.0
+shader_parameter/cumulus_size = 0.5
+shader_parameter/cumulus_position = Vector2(1.5450491, 1.5450491)
+shader_parameter/cumulus_texture = ExtResource("4_axwj2")
+shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
+shader_parameter/cumulus_mie_intensity = 1.0
+shader_parameter/show_azimuthal_grid = false
+shader_parameter/azimuthal_grid_color = Color(0.87058824, 0.72156864, 0.5294118, 1)
+shader_parameter/azimuthal_grid_rotation_offset = 0.03
+shader_parameter/show_equatorial_grid = false
+shader_parameter/equatorial_grid_color = Color(0, 0.75, 1, 1)
+shader_parameter/equatorial_grid_rotation_offset = 0.03
+shader_parameter/moon_matrix = Basis(0.8848158, -0.44789088, -0.12843065, 0.19617175, 0.6081136, -0.76922965, 0.42263147, 0.6554322, 0.62593216)
+
+[sub_resource type="Sky" id="Sky_dvkkv"]
+sky_material = SubResource("ShaderMaterial_wnjf3")
+
+[sub_resource type="Environment" id="Environment_bfdnp"]
+background_mode = 2
+sky = SubResource("Sky_dvkkv")
+ambient_light_source = 3
+ambient_light_color = Color(0.97495025, 0.97495025, 0.97495025, 1)
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_white = 6.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_kptcf"]
+
+[sub_resource type="BoxShape3D" id="LaunchShape"]
+size = Vector3(10, 0.75, 11)
+
+[sub_resource type="StandardMaterial3D" id="DeckMaterial"]
+albedo_texture = ExtResource("12_wood")
+roughness = 0.82
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = ExtResource("13_wood_normal")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="LaunchMesh"]
+material = SubResource("DeckMaterial")
+size = Vector3(11, 0.75, 10)
+
+[sub_resource type="StandardMaterial3D" id="BandMaterial"]
+albedo_color = Color(0.99, 0.75, 0.34, 1)
+roughness = 0.71
+
+[sub_resource type="BoxMesh" id="LaunchBand"]
+material = SubResource("BandMaterial")
+size = Vector3(9.7, 0.02, 0.16)
+
+[sub_resource type="BoxShape3D" id="BalanceShape"]
+size = Vector3(3.1, 0.46, 9)
+
+[sub_resource type="BoxMesh" id="BalanceMesh"]
+material = SubResource("DeckMaterial")
+size = Vector3(9, 0.46, 3.1)
+
+[sub_resource type="BoxMesh" id="BalanceEdge"]
+material = SubResource("BandMaterial")
+size = Vector3(0.1, 0.02, 8.85)
+
+[sub_resource type="BoxShape3D" id="LandingShape"]
+size = Vector3(8, 0.75, 9)
+
+[sub_resource type="BoxMesh" id="LandingMesh"]
+material = SubResource("DeckMaterial")
+size = Vector3(9, 0.75, 8)
+
+[sub_resource type="BoxMesh" id="LandingBand"]
+material = SubResource("BandMaterial")
+size = Vector3(7.7, 0.02, 0.16)
+
+[sub_resource type="StyleBoxFlat" id="ControlStrip"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.045, 0.09, 0.13, 0.88)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="ChargeTrack"]
+bg_color = Color(0.24, 0.35, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="ChargeFill"]
+bg_color = Color(0.99, 0.75, 0.34, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="RideTrial" type="Node3D" unique_id=1447630514]
+script = ExtResource("1_or1oj")
+
+[node name="CloudVoid" parent="." unique_id=1303631030 instance=ExtResource("2_clouds")]
+
+[node name="Sky3D" type="WorldEnvironment" parent="CloudVoid" unique_id=370186728]
+environment = SubResource("Environment_bfdnp")
+camera_attributes = SubResource("CameraAttributesPractical_kptcf")
+script = ExtResource("9_woc07")
+editor_time_enabled = false
+game_time_enabled = false
+current_time = 14.5
+wind_direction = 2.35619451204804
+metadata/_custom_type_script = "uid://deo0gxkmk2ahd"
+
+[node name="SunLight" type="DirectionalLight3D" parent="CloudVoid/Sky3D" unique_id=1250411831]
+transform = Transform3D(0.6971533, 0.41219452, -0.5865773, 0, 0.8181883, 0.5749503, 0.71692204, -0.40082848, 0.5704027, -0.5865773, 0.5749503, 0.5704027)
+shadow_enabled = true
+
+[node name="MoonLight" type="DirectionalLight3D" parent="CloudVoid/Sky3D" unique_id=1254001952]
+transform = Transform3D(0, -0.9063016, 0.42263153, 0.6906445, 0.30564478, 0.6554323, -0.7231944, 0.29188815, 0.6259322, 0.42263153, 0.6554323, 0.6259322)
+visible = false
+light_color = Color(0.572549, 0.776471, 0.956863, 1)
+light_energy = 0.0
+
+[node name="SkyDome" type="Node" parent="CloudVoid/Sky3D" unique_id=1180184827]
+script = ExtResource("10_rqu73")
+sun_azimuth = -3.94097
+sun_altitude = -0.95825297
+moon_azimuth = -2.5477033
+moon_altitude = -0.8560415
+moon_color = Color(0, 0, 0, 0)
+moon_size = 0.0
+moon_light_path = NodePath("")
+atm_moon_mie_intensity = 0.0
+wind_direction = 2.35619451204804
+starmap_color = Color(0, 0, 0, 1)
+star_field_color = Color(0, 0, 0, 1)
+
+[node name="TimeOfDay" type="Node" parent="CloudVoid/Sky3D" unique_id=1470937348]
+script = ExtResource("11_rwxui")
+editor_time_enabled = false
+game_time_enabled = false
+dome_path = NodePath("../SkyDome")
+current_time = 14.5
+compute_moon_coords = false
+compute_deep_space_coords = false
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1585524390]
+transform = Transform3D(0.88294756, 0.31413782, -0.34888536, 0, 0.7431448, 0.6691306, 0.46947157, -0.59080726, 0.6561579, 0, 0, 0)
+light_color = Color(1, 0.92, 0.79, 1)
+light_energy = 1.05
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+
+[node name="Platforms" type="Node3D" parent="." unique_id=1052060010]
+
+[node name="LaunchDeck" type="StaticBody3D" parent="Platforms" unique_id=1513437236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.375, 1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/LaunchDeck" unique_id=1809688313]
+shape = SubResource("LaunchShape")
+
+[node name="Deck" type="MeshInstance3D" parent="Platforms/LaunchDeck" unique_id=684120741]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.019865751, -9.536743e-07, 0.001948595)
+mesh = SubResource("LaunchMesh")
+
+[node name="ApproachStripe" type="MeshInstance3D" parent="Platforms/LaunchDeck" unique_id=1906504248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.383, -5.27)
+cast_shadow = 0
+mesh = SubResource("LaunchBand")
+
+[node name="BalanceBeam" type="StaticBody3D" parent="Platforms" unique_id=1388709979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, -0.23, -10.75)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/BalanceBeam" unique_id=1123850731]
+shape = SubResource("BalanceShape")
+
+[node name="Deck" type="MeshInstance3D" parent="Platforms/BalanceBeam" unique_id=676398168]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+mesh = SubResource("BalanceMesh")
+
+[node name="LeftEdge" type="MeshInstance3D" parent="Platforms/BalanceBeam" unique_id=398270643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0.238, 0)
+cast_shadow = 0
+mesh = SubResource("BalanceEdge")
+
+[node name="RightEdge" type="MeshInstance3D" parent="Platforms/BalanceBeam" unique_id=1033033877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.46, 0.238, 0)
+cast_shadow = 0
+mesh = SubResource("BalanceEdge")
+
+[node name="LandingDeck" type="StaticBody3D" parent="Platforms" unique_id=1566913901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.375, -26.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/LandingDeck" unique_id=1938271290]
+shape = SubResource("LandingShape")
+
+[node name="Deck" type="MeshInstance3D" parent="Platforms/LandingDeck" unique_id=961020395]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+mesh = SubResource("LandingMesh")
+
+[node name="ArrivalStripe" type="MeshInstance3D" parent="Platforms/LandingDeck" unique_id=458265227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.383, 4.27)
+cast_shadow = 0
+mesh = SubResource("LandingBand")
+
+[node name="Rider" parent="." unique_id=1390262686 instance=ExtResource("1_rider")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01007247, 0.038319252, 3.232578)
+
+[node name="FollowCamera" type="Camera3D" parent="Rider" unique_id=1621867934]
+transform = Transform3D(1, 0, 0, 0, 0.95079637, 0.30981648, 0, -0.30981648, 0.95079637, 0, 3.45, 5.65)
+current = true
+fov = 64.0
+
+[node name="Controls" type="CanvasLayer" parent="." unique_id=2065990014]
+
+[node name="Center" type="CenterContainer" parent="Controls" unique_id=1907673191]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -86.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Controls/Center" unique_id=1738888514]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ControlStrip")
+
+[node name="Rows" type="VBoxContainer" parent="Controls/Center/Panel" unique_id=1427623550]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Keys" type="Label" parent="Controls/Center/Panel/Rows" unique_id=80852173]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.97, 0.98, 1)
+theme_override_font_sizes/font_size = 16
+text = "WASD or arrows  ·  Drive     Space  ·  Hold and release to jump     Shift  ·  Accelerate     R  ·  Reset     P  ·  Practice     G  ·  Gym"
+
+[node name="JumpCharge" type="ProgressBar" parent="Controls/Center/Panel/Rows" unique_id=481938980]
+custom_minimum_size = Vector2(180, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("ChargeTrack")
+theme_override_styles/fill = SubResource("ChargeFill")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[connection signal="jump_charge_changed" from="Rider" to="Controls/Center/Panel/Rows/JumpCharge" method="set_value_no_signal"]

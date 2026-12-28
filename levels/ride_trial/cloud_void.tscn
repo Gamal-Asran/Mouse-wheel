@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://levels/ride_trial/cloud_void.gdshader" id="1_clouds"]
+[ext_resource type="Texture2D" path="res://addons/sky_3d/assets/resources/SNoise.tres" id="2_noise"]
+
+[sub_resource type="ShaderMaterial" id="CloudDeck"]
+render_priority = -1
+shader = ExtResource("1_clouds")
+shader_parameter/cloud_noise = ExtResource("2_noise")
+
+[sub_resource type="ShaderMaterial" id="CloudBillows"]
+shader = ExtResource("1_clouds")
+shader_parameter/cloud_noise = ExtResource("2_noise")
+shader_parameter/shadow_color = Color(0.65, 0.67, 0.74, 1)
+shader_parameter/highlight_color = Color(1, 0.98, 0.95, 1)
+shader_parameter/pattern_span = 76.0
+shader_parameter/pattern_offset = Vector2(0.71, 0.23)
+shader_parameter/drift = Vector2(0.002, 0.0007)
+shader_parameter/billow_height = 4.5
+shader_parameter/patch_radius = 72.0
+
+[sub_resource type="PlaneMesh" id="CloudPlane"]
+size = Vector2(6800, 6800)
+
+[sub_resource type="PlaneMesh" id="BillowSurface"]
+size = Vector2(150, 150)
+subdivide_width = 100
+subdivide_depth = 100
+
+[node name="CloudVoid" type="Node3D"]
+
+[node name="CloudDeck" type="MeshInstance3D" parent="."]
+position = Vector3(0, -23, 0)
+cast_shadow = 0
+material_override = SubResource("CloudDeck")
+mesh = SubResource("CloudPlane")
+
+[node name="CloudBillows" type="MeshInstance3D" parent="."]
+position = Vector3(0, -15, -13)
+cast_shadow = 0
+extra_cull_margin = 4.5
+material_override = SubResource("CloudBillows")
+mesh = SubResource("BillowSurface")

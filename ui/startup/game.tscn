@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/startup/game.gd" id="1_1e4se"]
+
+[node name="Game" type="Node" unique_id=1007654075]
+script = ExtResource("1_1e4se")

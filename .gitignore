@@ -1,0 +1,36 @@
+# Godot caches and generated exports
+.godot/
+.import/
+/android/
+/build/
+/dist/
+/exports/
+
+# Local tooling, artifacts, and editor files
+/.local/
+/.venv/
+/coverage/
+/test-results/
+__pycache__/
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+.aws/
+credentials
+credentials.json
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Godot extracts these textures from the rider GLB on import.
+/texture/mouse/mousey_dancing_from_mixamo_[0-2].png
+/texture/mouse/mousey_dancing_from_mixamo_[0-2].png.import

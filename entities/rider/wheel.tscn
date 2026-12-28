@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/rider/doughnut.gd" id="1_d8nex"]
+
+[node name="Wheel" type="Node3D" unique_id=1866492901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+script = ExtResource("1_d8nex")

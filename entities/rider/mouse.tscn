@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/rider/riding_steps.gd" id="1_0sbak"]
+[ext_resource type="PackedScene" path="res://texture/mouse/mousey_dancing_from_mixamo.glb" id="2_7d1xg"]
+
+[node name="Mouse" type="Node3D" unique_id=1805290886]
+script = ExtResource("1_0sbak")
+
+[node name="Mousey" type="Node3D" parent="." unique_id=2070061568 instance=ExtResource("2_7d1xg")]
+transform = Transform3D(-0.45, 0, 0, 0, 0.45, 0, 0, 0, -0.45, 0, 0.923, 0.03)
+
+[node name="LeftStep" type="Marker3D" parent="." unique_id=453680087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.092, 1.117, 0.044)
+
+[node name="RightStep" type="Marker3D" parent="." unique_id=1591942998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.092, 1.117, 0.044)
+
+[node name="LeftKnee" type="Marker3D" parent="." unique_id=1064199946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.24, -0.45)
+
+[node name="RightKnee" type="Marker3D" parent="." unique_id=1362917642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.24, -0.45)

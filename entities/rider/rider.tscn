@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/rider/drive.gd" id="drive"]
+[ext_resource type="Script" path="res://entities/rider/rider.gd" id="1_controller"]
+[ext_resource type="PackedScene" path="res://entities/rider/mouse.tscn" id="2_0q6f4"]
+[ext_resource type="PackedScene" path="res://entities/rider/wheel.tscn" id="4_7rwx6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.43
+height = 2.2
+
+[node name="Rider" type="CharacterBody3D" unique_id=1263151900]
+script = ExtResource("1_controller")
+
+[node name="Drive" type="Node" parent="."]
+script = ExtResource("drive")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=352935235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Mouse" type="Node3D" parent="." unique_id=1805290886 instance=ExtResource("2_0q6f4")]
+
+[node name="Wheel" type="Node3D" parent="." unique_id=1866492901 instance=ExtResource("4_7rwx6")]

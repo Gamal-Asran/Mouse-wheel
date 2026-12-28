@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 600 200">
+<defs>
+<linearGradient id="sugar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffef2"/><stop offset=".74" stop-color="#fff1bb"/><stop offset="1" stop-color="#ffc85c"/></linearGradient>
+<linearGradient id="icing" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffbddb"/><stop offset="1" stop-color="#ff5591"/></linearGradient>
+<path id="letters" d="M31 152 L38 56 Q38 48 46 47 L67 44 Q74 43 77 51 L97 91 L113 46 Q115 40 122 40 L145 39 Q152 39 153 46 L165 144 Q166 152 157 153 L132 155 Q124 156 124 149 L120 105 L107 138 Q106 142 99 142 L91 143 Q85 143 82 138 L66 109 L67 152 Q67 159 58 160 L39 161 Q29 162 31 152 Z M270 41 Q270 33 278 33 L303 32 Q310 32 310 39 L308 102 Q308 118 322 118 Q337 118 337 102 L337 38 Q337 31 344 31 L368 33 Q375 33 375 41 L374 104 Q374 152 321 152 Q269 152 269 104 Z M464 48 Q470 52 466 60 L455 77 Q452 81 445 78 Q415 62 413 75 Q412 80 432 85 Q471 93 468 121 Q464 164 407 155 Q389 152 375 143 Q370 140 374 134 L386 116 Q389 112 394 115 Q425 133 430 121 Q432 116 413 111 Q374 101 377 73 Q381 30 430 37 Q449 39 464 48 Z M480 50 Q481 43 489 44 L562 55 Q570 56 569 63 L566 81 Q565 87 559 86 L516 80 L514 93 L550 98 Q556 99 555 105 L553 119 Q552 126 546 125 L510 120 L508 134 L552 140 Q560 141 559 147 L556 165 Q555 172 548 171 L471 160 Q463 159 464 151 Z"/>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<use xlink:href="#letters" fill="#302039" stroke="#302039" stroke-width="19" transform="translate(1 9)"/>
+<use xlink:href="#letters" fill="#c56435" stroke="#302039" stroke-width="16"/>
+<use xlink:href="#letters" fill="#df823d" transform="translate(0 5)"/>
+<use xlink:href="#letters" fill="url(#sugar)"/>
+<circle cx="216" cy="101" r="61" fill="#302039" stroke="#302039" stroke-width="12"/>
+<circle cx="216" cy="95" r="59" fill="#e17a36" stroke="#302039" stroke-width="12"/>
+<circle cx="216" cy="92" r="55" fill="url(#icing)"/>
+<path d="M180 79 Q190 50 222 48" fill="none" stroke="#ffe0ee" stroke-width="7"/>
+<circle cx="216" cy="94" r="23" fill="#302039" stroke="#df4178" stroke-width="6"/>
+<g stroke-width="6"><path d="M175 99 l7 7 M235 62 l7 -5 M227 133 l8 -4" stroke="#fff4b4"/>
+<path d="M194 68 l9 2 M250 110 l7 -4 M198 128 l-3 -8" stroke="#53e9da"/>
+<path d="M211 52 l-3 7 M253 79 l-4 8 M212 136 l1 -6" stroke="#9b4c9e"/></g>
+<path d="M24 5 Q25 23 42 25 Q25 27 24 45 Q21 27 5 25 Q21 22 24 5 M572 7 Q573 25 590 27 Q573 29 572 47 Q569 29 553 27 Q569 24 572 7" fill="#ffdf62" stroke="#382135" stroke-width="4"/>
+</g></svg>

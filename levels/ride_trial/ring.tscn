@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/ride_trial/precision_tube.gd" id="1_6i7l2"]
+
+[node name="Ring" type="StaticBody3D" unique_id=163378924]
+script = ExtResource("1_6i7l2")
