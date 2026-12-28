@@ -1,3 +1,9 @@
+---
+noteId: "abf09cb0030111f284c94d28ef86aa44"
+tags: []
+
+---
+
 # Mousewheel
 
 ![Main menu with Play and Level Select buttons beside Mousey balancing on a pink doughnut.](docs/main-menu.jpg)
