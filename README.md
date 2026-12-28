@@ -1,6 +1,6 @@
 # Mousewheel
 
-![Main menu with Play and Level Select buttons beside Mousey balancing on a pink doughnut.](docs/mousewheel.jpg)
+![Main menu with Play and Level Select buttons beside Mousey balancing on a pink doughnut.](docs/main-menu.jpg)
 
 Balance a mouse on a rolling doughnut in this 3D Godot platformer. Leap across gaps, skid over ice, and race the countdown through three courses in the clouds.
 
